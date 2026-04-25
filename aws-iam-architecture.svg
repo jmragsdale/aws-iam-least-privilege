@@ -1,0 +1,121 @@
+<svg viewBox="0 0 1200 900" width="1200" height="900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .box { fill: #fff; stroke: #000; stroke-width: 2; }
+      .deny { fill: #fde2e2; stroke: #c0392b; stroke-width: 2; }
+      .allow { fill: #e6f4ea; stroke: #1e8449; stroke-width: 2; }
+      .boundary { fill: #fff8dc; stroke: #b7791f; stroke-width: 2; stroke-dasharray: 6,3; }
+      .text { font-family: Arial, sans-serif; font-size: 12px; fill: #000; }
+      .title-text { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #000; }
+      .header { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #000; }
+      .small { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+      .line { stroke: #000; stroke-width: 2; fill: none; }
+      .arrow { fill: #000; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" class="arrow" />
+    </marker>
+  </defs>
+
+  <text x="600" y="30" text-anchor="middle" class="header">AWS IAM Least-Privilege Architecture</text>
+  <text x="600" y="55" text-anchor="middle" style="font-size: 14px; fill: #666;">Permission Boundaries · Scoped Service Roles · ABAC · Continuous Validation</text>
+
+  <!-- Identity source -->
+  <rect x="40" y="100" width="220" height="80" class="box" rx="5"/>
+  <text x="150" y="125" text-anchor="middle" class="title-text">SSO / IAM Identity Center</text>
+  <text x="150" y="145" text-anchor="middle" class="small">No long-lived access keys</text>
+  <text x="150" y="160" text-anchor="middle" class="small">MFA enforced on AssumeRole</text>
+
+  <line x1="260" y1="140" x2="320" y2="140" class="line" marker-end="url(#arrowhead)"/>
+
+  <!-- Developer role -->
+  <rect x="320" y="100" width="260" height="80" class="allow" rx="5"/>
+  <text x="450" y="125" text-anchor="middle" class="title-text">DeveloperRole</text>
+  <text x="450" y="145" text-anchor="middle" class="small">Attached policy: broad service access</text>
+  <text x="450" y="160" text-anchor="middle" class="small">Boundary: DevBoundary (capped)</text>
+
+  <!-- Boundary callout -->
+  <rect x="630" y="100" width="530" height="200" class="boundary" rx="5"/>
+  <text x="895" y="125" text-anchor="middle" class="title-text">DevBoundary — Permission Boundary</text>
+  <text x="650" y="150" class="small">ALLOW (Project=sandbox tagged resources only):</text>
+  <text x="660" y="168" class="small">s3:* · dynamodb:* · lambda:* · logs:* · cloudwatch:* · sqs:* · sns:*</text>
+  <text x="650" y="190" class="small">ALLOW iam:Create/Attach* — only when iam:PermissionsBoundary == DevBoundary</text>
+  <text x="650" y="215" class="small" style="fill:#c0392b;font-weight:bold">EXPLICIT DENY (no override):</text>
+  <text x="660" y="232" class="small">iam:CreateUser · iam:CreateAccessKey · iam:DeleteRolePermissionsBoundary</text>
+  <text x="660" y="248" class="small">kms:ScheduleKeyDeletion · kms:DisableKey · kms:DisableKeyRotation</text>
+  <text x="660" y="264" class="small">aws-portal:* · account:* · organizations:*</text>
+
+  <!-- Roles created by developer (capped) -->
+  <rect x="320" y="220" width="260" height="80" class="allow" rx="5"/>
+  <text x="450" y="245" text-anchor="middle" class="title-text">Child role created by dev</text>
+  <text x="450" y="265" text-anchor="middle" class="small">Even if AdministratorAccess attached,</text>
+  <text x="450" y="280" text-anchor="middle" class="small">effective perms = policy ∩ DevBoundary</text>
+  <line x1="450" y1="180" x2="450" y2="220" class="line" marker-end="url(#arrowhead)"/>
+
+  <!-- Lambda exec role -->
+  <rect x="40" y="350" width="320" height="120" class="allow" rx="5"/>
+  <text x="200" y="375" text-anchor="middle" class="title-text">LambdaExecRole (scoped)</text>
+  <text x="60" y="400" class="small">s3:GetObject / PutObject  →  arn:aws:s3:::data/incoming/*</text>
+  <text x="60" y="418" class="small">logs:CreateLogStream / PutLogEvents  →  own log group only</text>
+  <text x="60" y="436" class="small">No wildcards. No *:*.</text>
+  <text x="60" y="454" class="small">Trust: lambda.amazonaws.com  ·  Boundary: DevBoundary</text>
+
+  <!-- ABAC -->
+  <rect x="400" y="350" width="380" height="120" class="boundary" rx="5"/>
+  <text x="590" y="375" text-anchor="middle" class="title-text">ABAC — Tag-Based Access</text>
+  <text x="420" y="400" class="small">Condition on every role's policy:</text>
+  <text x="420" y="420" class="small" style="font-family: monospace; font-size: 11px;">aws:ResourceTag/Project == aws:PrincipalTag/Project</text>
+  <text x="420" y="445" class="small">Result: Team A's principal can never act on Team B's resources,</text>
+  <text x="420" y="460" class="small">even if both teams share a role template.</text>
+
+  <!-- Access Analyzer -->
+  <rect x="820" y="350" width="340" height="120" class="box" rx="5"/>
+  <text x="990" y="375" text-anchor="middle" class="title-text">IAM Access Analyzer</text>
+  <text x="840" y="400" class="small">Scans every policy on change</text>
+  <text x="840" y="418" class="small">Flags: external access, unused perms, public S3</text>
+  <text x="840" y="436" class="small">Findings → EventBridge → SNS → on-call</text>
+  <text x="840" y="454" class="small">Continuous validation, not point-in-time</text>
+
+  <!-- Verification harness -->
+  <rect x="40" y="520" width="1120" height="160" class="box" rx="5"/>
+  <text x="600" y="545" text-anchor="middle" class="title-text">Pre-Merge Verification — aws iam simulate-principal-policy</text>
+
+  <line x1="60" y1="565" x2="1140" y2="565" class="line"/>
+  <text x="80" y="585" class="small" style="font-weight:bold">Principal</text>
+  <text x="350" y="585" class="small" style="font-weight:bold">Action</text>
+  <text x="700" y="585" class="small" style="font-weight:bold">Resource</text>
+  <text x="1020" y="585" class="small" style="font-weight:bold">Expected</text>
+
+  <text x="80" y="608" class="small">DeveloperRole</text>
+  <text x="350" y="608" class="small">iam:CreateRole (with boundary)</text>
+  <text x="700" y="608" class="small">*</text>
+  <text x="1020" y="608" class="small" style="fill:#1e8449">✅ allowed</text>
+
+  <text x="80" y="626" class="small">DeveloperRole</text>
+  <text x="350" y="626" class="small">iam:CreateRole (no boundary)</text>
+  <text x="700" y="626" class="small">*</text>
+  <text x="1020" y="626" class="small" style="fill:#c0392b">❌ denied</text>
+
+  <text x="80" y="644" class="small">DeveloperRole</text>
+  <text x="350" y="644" class="small">iam:CreateUser</text>
+  <text x="700" y="644" class="small">*</text>
+  <text x="1020" y="644" class="small" style="fill:#c0392b">❌ explicit deny</text>
+
+  <text x="80" y="662" class="small">LambdaExecRole</text>
+  <text x="350" y="662" class="small">s3:GetObject</text>
+  <text x="700" y="662" class="small">data/incoming/*</text>
+  <text x="1020" y="662" class="small" style="fill:#1e8449">✅ allowed</text>
+
+  <text x="80" y="680" class="small">LambdaExecRole</text>
+  <text x="350" y="680" class="small">s3:GetObject</text>
+  <text x="700" y="680" class="small">data/private/*</text>
+  <text x="1020" y="680" class="small" style="fill:#c0392b">❌ denied</text>
+
+  <!-- Footer -->
+  <text x="600" y="730" text-anchor="middle" class="small" style="fill:#666">
+    Defense-in-depth: Boundary caps maximum, scoped policies trim further, ABAC isolates by tag, Access Analyzer watches forever.
+  </text>
+  <text x="600" y="750" text-anchor="middle" class="small" style="fill:#666">
+    Net effect: a developer cannot create a more privileged role than they themselves hold, and cannot remove the boundary.
+  </text>
+</svg>

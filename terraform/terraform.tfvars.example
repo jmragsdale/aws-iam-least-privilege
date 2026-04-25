@@ -1,0 +1,6 @@
+region               = "us-east-1"
+project_tag          = "sandbox"
+environment          = "dev"
+boundary_name        = "DevBoundary"
+data_bucket_name     = "my-org-sandbox-data"
+lambda_function_name = "ingest-fn"
