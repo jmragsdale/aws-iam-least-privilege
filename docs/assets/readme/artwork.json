@@ -1,0 +1,77 @@
+{
+  "title": "AWS IAM Boundaries",
+  "titleFontSize": 86,
+  "mobileTitle": [
+    "AWS IAM",
+    "boundaries"
+  ],
+  "eyebrow": "IDENTITY SECURITY",
+  "tagline": "Scope permissions. Define boundaries.",
+  "mobileTagline": [
+    "Scope permissions.",
+    "Define boundaries."
+  ],
+  "description": [
+    "An IAM reference for scoped roles and developer boundaries.",
+    "Terraform definitions and policy-simulation scripts."
+  ],
+  "mobileDescription": [
+    "Scoped IAM roles and developer boundaries.",
+    "Terraform definitions and simulation scripts."
+  ],
+  "footerLeft": "TERRAFORM",
+  "footerMiddle": "AWS / IAM",
+  "footerRight": "ROLES / BOUNDARIES / INPUTS",
+  "diagram": [
+    "ROLE",
+    "BOUNDARY",
+    "ACCESS"
+  ],
+  "summary": "An AWS IAM reference for scoped roles, permission boundaries and developer-sandbox patterns, with Terraform and simulation scripts.",
+  "cards": [
+    {
+      "slug": "architecture",
+      "category": "ARCHITECTURE",
+      "title": "Follow the architecture",
+      "lines": [
+        "Review the components and the",
+        "documented processing or access flow."
+      ],
+      "footer": "DESIGN / REFERENCE FLOW",
+      "href": "aws-iam-architecture.svg"
+    },
+    {
+      "slug": "source",
+      "category": "IMPLEMENTATION",
+      "title": "Read the Terraform source",
+      "lines": [
+        "Inspect infrastructure declarations",
+        "and their configuration inputs."
+      ],
+      "footer": "SOURCE / REFERENCE CODE",
+      "href": "terraform/main.tf"
+    },
+    {
+      "slug": "simulation",
+      "category": "VERIFICATION WORKFLOW",
+      "title": "Inspect the simulation script",
+      "lines": [
+        "Review the policy-simulation steps",
+        "and their account prerequisites."
+      ],
+      "footer": "SCRIPT / VERIFICATION WORKFLOW",
+      "href": "scripts/simulate.sh"
+    },
+    {
+      "slug": "setup",
+      "category": "GET STARTED",
+      "title": "Review the setup guide",
+      "lines": [
+        "Read prerequisites and setup steps",
+        "before adapting the example."
+      ],
+      "footer": "SETUP / CONFIGURATION",
+      "href": "#setup-guide"
+    }
+  ]
+}

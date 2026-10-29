@@ -1,4 +1,53 @@
-# AWS IAM Least-Privilege Roles & Permission Boundaries
+<a id="aws-iam-least-privilege-roles--permission-boundaries"></a>
+
+<a href="#setup-guide">
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/readme/header-mobile.png">
+  <img src="docs/assets/readme/header.png" width="1440" alt="AWS IAM Boundaries. An AWS IAM reference for scoped roles, permission boundaries and developer-sandbox patterns, with Terraform and simulation scripts.">
+</picture>
+</a>
+
+<p>
+  <a href="#setup-guide"><strong>Start here ↗</strong></a> &nbsp; / &nbsp;
+  <a href="terraform/main.tf">Source</a> &nbsp; / &nbsp;
+  <a href="#project-guide">Project guide</a> &nbsp; / &nbsp;
+  <a href="https://github.com/jmragsdale">Profile</a>
+</p>
+
+An AWS IAM reference for scoped roles, permission boundaries and developer-sandbox patterns, with Terraform and simulation scripts.
+
+## Explore the project
+
+Open a card for source, examples or supporting documentation.
+
+<p>
+<a href="aws-iam-architecture.svg">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/architecture-dark.png">
+  <img src="docs/assets/readme/architecture-light.png" width="360" alt="Follow the architecture. Review the components and the documented processing or access flow.">
+</picture>
+</a>
+<a href="terraform/main.tf">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/source-dark.png">
+  <img src="docs/assets/readme/source-light.png" width="360" alt="Read the Terraform source. Inspect infrastructure declarations and their configuration inputs.">
+</picture>
+</a>
+<a href="scripts/simulate.sh">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/simulation-dark.png">
+  <img src="docs/assets/readme/simulation-light.png" width="360" alt="Inspect the simulation script. Review the policy-simulation steps and their account prerequisites.">
+</picture>
+</a>
+<a href="#setup-guide">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/setup-dark.png">
+  <img src="docs/assets/readme/setup-light.png" width="360" alt="Review the setup guide. Read prerequisites and setup steps before adapting the example.">
+</picture>
+</a>
+</p>
+
+## Project guide
 
 Production-ready IAM design enforcing least-privilege access through scoped roles, permission boundaries, and a developer-sandbox guardrail pattern that prevents privilege escalation.
 
@@ -7,6 +56,9 @@ Production-ready IAM design enforcing least-privilege access through scoped role
 Reference implementation of an AWS IAM blast-radius reduction strategy: developers self-service IAM in a sandbox, but a **permission boundary** caps the maximum privileges any role they create can ever exert. Pairs with scoped service roles, explicit deny statements for sensitive APIs, and IAM Access Analyzer for continuous validation.
 
 ## 🏗️ Architecture
+
+<details>
+<summary>Architecture flow (text)</summary>
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -32,6 +84,8 @@ Reference implementation of an AWS IAM blast-radius reduction strategy: develope
 └──────────────────────────────────────────────────────────────┘
 ```
 
+</details>
+
 ## ✨ Features
 
 - 🛡️ **Permission Boundary** — Hard ceiling on every developer-created role
@@ -41,6 +95,8 @@ Reference implementation of an AWS IAM blast-radius reduction strategy: develope
 - 👁️ **IAM Access Analyzer** — Continuous detection of overly broad policies
 - 📜 **Policy Simulator-Tested** — Each role validated against expected ALLOW/DENY cases
 - 🔁 **Rotation-Friendly** — No long-lived access keys; assume-role only
+
+<a id="setup-guide"></a>
 
 ## 🚀 Quick Start
 
@@ -106,3 +162,10 @@ The `scripts/simulate.sh` helper runs `aws iam simulate-principal-policy` agains
 ---
 
 ⭐ **Locking down IAM in your AWS account?** Star this repo!
+
+<details>
+<summary>README visual assets</summary>
+
+[Artwork sources and regeneration notes](docs/assets/readme/README.md).
+
+</details>
